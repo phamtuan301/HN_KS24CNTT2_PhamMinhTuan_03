@@ -7,22 +7,39 @@ type Props = {
   onSetStatus: (id: number) => void;
 };
 function ProductList({ products, onToggle, onDelete, onSetStatus }: Props) {
-  return (
-    <table>
+    return (
+    <div className="table-container">
+      <table className="product-table">
         <thead>
-            <tr>
-                <th>Tên sản phẩm</th>
-                <th>Giá</th>
-                <th>Trạng thái</th>
-                <th>Hành động</th>
-            </tr>
+          <tr>
+            <th>Tên sản phẩm</th>
+            <th>Giá</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+          </tr>
         </thead>
         <tbody>
-            {products.map((product) => (
-                <ProductItem key={product.id} product={product} onToggle={onToggle} onDelete={onDelete} onSetStatus={onSetStatus} />
-            ))}
+          {products.length > 0 ? (
+            products.map((product) => (
+              <ProductItem
+                key={product.id}
+                product={product}
+                onToggle={onToggle}
+                onDelete={onDelete}
+                onSetStatus={onSetStatus}
+              />
+            ))
+          ) : (
+            <tr>
+              <td colSpan={4} className="empty-row">
+                Không có sản phẩm nào
+              </td>
+            </tr>
+          )}
         </tbody>
-    </table>
+      </table>
+    </div>
   );
+
 }
 export default ProductList;

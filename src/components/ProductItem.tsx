@@ -6,17 +6,21 @@ type Props = {
   onSetStatus: (id: number) => void;
 };
 
-function ProductItem({ product, onToggle, onDelete, onSetStatus }: Props) {
+function ProductItem({ product, onToggle, onDelete, onSetStatus }: ItemProps) {
   return (
-    <div className="product-item">
-        <div>{product.name}</div>
-        <div>{product.price}đ</div>
-        <div>{product.status}</div>
-        <div className="actions">
-        <button className='changStatus' onClick={() => onSetStatus(product.id)}>Đánh dấu</button>
-        <button className="delete" onClick={() => onDelete(product.id)}>Xóa</button>
-      </div>
-    </div>
+    <tr>
+      <td>{product.name}</td>
+      <td>{product.price.toLocaleString()} đ</td>
+      <td>{product.status}</td>
+      <td className="actions">
+        <button className="changStatus" onClick={() => onSetStatus(product.id)}>
+          Đánh dấu
+        </button>
+        <button className="delete" onClick={() => onDelete(product.id)}>
+          Xóa
+        </button>
+      </td>
+    </tr>
   );
 }
 
